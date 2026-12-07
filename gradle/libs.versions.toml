@@ -1,0 +1,19 @@
+# Versions used by the build. Every version is pinned: no "+" and no ranges, so a build today and a build next
+# month resolve the same jars.
+[versions]
+# The free edition of jux-pdf and its three libraries all share one version.
+juxpdf = "1.3.2"
+# JavaFX used by the control and the demo.
+openjfx = "27"
+# Gradle plugin that puts the JavaFX modules on the module path.
+javafx-plugin = "0.1.0"
+# Tests.
+junit = "5.13.4"
+
+[libraries]
+# Viewing only, so the free jar is enough: every reading method works, and editing methods throw.
+juxpdf-free = { module = "it.xss:jux-pdf-free", version.ref = "juxpdf" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+
+[plugins]
+javafx = { id = "org.openjfx.javafxplugin", version.ref = "javafx-plugin" }

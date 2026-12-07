@@ -1,0 +1,13 @@
+# Build output and tool caches
+build/
+.gradle/
+.idea/
+out/
+*.iml
+
+# Local settings and secrets
+local.properties
+.env
+
+# Runtime data
+*.log

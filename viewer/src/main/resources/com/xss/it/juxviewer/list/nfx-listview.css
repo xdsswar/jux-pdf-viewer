@@ -1,0 +1,238 @@
+/*
+ * nfx-listview.css - module: viewer - author: XDSSWAR
+ * User-agent stylesheet of NfxListView (loaded by the control itself). Colors are the -jux-* tokens of the viewer, so\r\n * lists follow light, dark and the accent. The row height is in em so it follows the text size; the gaps and the
+ * tiling break point are layout pixels read by the list code and stay numeric.
+ *
+ * Copyright (c) XTREME SOFTWARE SOLUTIONS. All rights reserved.
+ * This file is the property of XTREME SOFTWARE SOLUTIONS.
+ */
+
+/*
+ * Transparent base shared by the list and its cells.
+ */
+.nfx-base {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+}
+
+/* The list itself: a quiet surface with a hairline border; a list inside a card can drop both with
+   the class jux-flat-list on the NfxListView. */
+.nfx-listview {
+    -fx-background-color: -jux-surface;
+    /* Layout metrics read by the skin. A height set in code with setCellHeight wins over this default.
+       One cell per row by default (a plain list); a grid opts in with setMaxCellsPerRow(n) and
+       setMinCellWidthBreakPoint(w): it shows as many columns of at least w pixels as fit, at most n. */
+    -nfx-cell-height: 3.4em;
+    -nfx-min-cell-width-break-point: 200;
+    -nfx-max-cells-per-row: 1;
+    -nfx-left-gap: 4;
+    -nfx-right-gap: 12;
+    -fx-background-insets: 0;
+    -fx-border-width: 1;
+    -fx-border-color: -jux-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    /*
+     * Focus is shown by the cells, not the whole control.
+     */
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.jux-flat-list .nfx-listview {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+/*
+ * Cells are separated by a hairline only.
+ */
+.nfx-listview .nfx-cell {
+    -fx-background-color: transparent;
+    /*
+     * The 3 px left edge is always there, transparent, so selecting a row only colours it and never shifts what
+     * the row shows.
+     */
+    -fx-border-color: transparent transparent -jux-border transparent;
+    -fx-border-width: 0 0 1 3;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+}
+.jux-flat-list .nfx-listview .nfx-cell {
+    -fx-border-color: transparent;
+}
+
+/*
+ * Hover and selection tints use the accent.
+ */
+.nfx-listview .nfx-cell:hover {
+    -fx-background-color: -jux-surface-hover;
+}
+.nfx-listview .nfx-cell:selected {
+    -fx-background-color: -jux-accent-soft;
+    /*
+     * Same widths as the base rule; only colors change.
+     */
+    -fx-border-color: transparent transparent -jux-border -jux-accent;
+}
+
+/*
+ * Thumbnails show their state on the page picture itself (frame, number), never as a row tint.
+ */
+.jux-pdf-thumbs .nfx-cell,
+.jux-pdf-thumbs .nfx-cell:hover,
+.jux-pdf-thumbs .nfx-cell:selected {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+/*
+ * Bookmarks: rounded rows inset from the panel's edges, the current one in the accent.
+ */
+.jux-pdf-outline .nfx-cell {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 1 6 1 6;
+    -fx-background-radius: 7;
+}
+.jux-pdf-outline .nfx-cell:hover {
+    -fx-background-color: -jux-surface-hover;
+}
+.jux-pdf-outline .nfx-cell:selected {
+    -fx-background-color: -jux-accent-soft;
+    -fx-border-color: transparent;
+}
+
+/*
+ * Default text cell content.
+ */
+.nfx-listview .nfx-cell > .nfx-factory-label {
+    -fx-text-fill: -jux-text;
+    -fx-font-size: 1em;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10;
+}
+
+/*
+ * Scroll viewport and content share the surface of the list.
+ */
+.nfx-listview .viewport,
+.nfx-listview .nfx-content {
+    -fx-background-insets: 0;
+    -fx-background-color: transparent;
+}
+
+/*
+ * Slim overlay-style scroll bar.
+ */
+.nfx-listview .scroll-bar:vertical {
+    -fx-border-width: 0 1 0 1;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-pref-width: 0.8em;
+}
+.nfx-listview .scroll-bar:horizontal .track,
+.nfx-listview .scroll-bar:vertical .track {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-background-radius: 1em;
+    -fx-border-radius: 1em;
+}
+
+/*
+ * Hide the arrow buttons: the thumb is enough.
+ */
+.nfx-listview .scroll-bar:horizontal .increment-button,
+.nfx-listview .scroll-bar:vertical .decrement-button,
+.nfx-listview .scroll-bar:horizontal .decrement-button,
+.nfx-listview .scroll-bar:vertical .increment-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+    visibility: hidden;
+}
+.nfx-listview .scroll-bar .increment-arrow,
+.nfx-listview .scroll-bar .decrement-arrow {
+    -fx-shape: none;
+    -fx-padding: 0;
+    visibility: hidden;
+}
+
+/*
+ * Thumb: muted at rest, stronger on hover, accent while dragged.
+ */
+.nfx-listview .scroll-bar:horizontal .thumb,
+.nfx-listview .scroll-bar:vertical .thumb {
+    -fx-background-color: -jux-border-strong;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 1em;
+    -fx-border-radius: 1em;
+    -fx-cursor: hand;
+}
+.nfx-listview .scroll-bar:horizontal .thumb:hover,
+.nfx-listview .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -jux-text-faint;
+}
+.nfx-listview .scroll-bar .thumb:pressed {
+    -fx-background-color: -jux-accent;
+}
+
+/*
+ * What the thumbnail and bookmark rows show. These nodes sit inside the list, where only this stylesheet
+ * reaches.
+ */
+.jux-pdf-thumb-cell { -fx-padding: 4 0; }
+.jux-pdf-thumb {
+    -fx-background-color: white;
+    -fx-border-color: -jux-border;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, -jux-page-shadow, 5, 0, 0, 1);
+}
+.jux-pdf-thumb-cell:hover .jux-pdf-thumb { -fx-border-color: -jux-border-strong; }
+.jux-pdf-thumb-cell:selected .jux-pdf-thumb {
+    -fx-border-color: -jux-accent;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, derive(-jux-accent, 20%), 6, 0.2, 0, 0);
+}
+/*
+ * The current page's number sits in an accent pill, as in browsers' PDF thumbnails.
+ */
+.jux-pdf-thumb-number {
+    -fx-text-fill: -jux-text-muted;
+    -fx-font-size: 0.85em;
+    -fx-padding: 1 7;
+    -fx-background-radius: 999;
+}
+.jux-pdf-thumb-cell:selected .jux-pdf-thumb-number {
+    -fx-background-color: -jux-accent;
+    -fx-text-fill: -jux-accent-text;
+    -fx-font-weight: bold;
+}
+.jux-pdf-outline-title { -fx-text-fill: -jux-text; -fx-text-overrun: ellipsis; }
+.jux-pdf-outline .nfx-cell:selected .jux-pdf-outline-title { -fx-text-fill: -jux-accent-ink; }
+.jux-pdf-outline-chevron {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5;
+    -fx-padding: 2;
+    -fx-cursor: hand;
+    -jux-icon-color: -jux-text-faint;
+}
+.jux-pdf-outline-chevron .jux-icon {
+    -fx-min-width: 1em; -fx-pref-width: 1em; -fx-max-width: 1em;
+    -fx-min-height: 1em; -fx-pref-height: 1em; -fx-max-height: 1em;
+}
+.jux-pdf-outline-chevron:hover { -fx-background-color: -jux-surface-hover; -jux-icon-color: -jux-text; }
+
+/*
+ * Icons drawn inside rows, the same as everywhere else in the viewer.
+ */
+.nfx-listview .jux-icon-path {
+    -fx-fill: transparent;
+    -fx-stroke: -jux-icon-color;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}

@@ -1,0 +1,28 @@
+/*
+ * demo - a small JavaFX program that hosts the JuxPdfViewer control.
+ *
+ * It reaches the control only through its exported API, as any host would; if an internal type ever leaks into that
+ * API, this module stops compiling.
+ *
+ *   gradlew :demo:run
+ *   gradlew :demo:run --args="C:/path/to/file.pdf"
+ */
+
+plugins {
+    id 'application'
+    alias(libs.plugins.javafx)
+}
+
+javafx {
+    version = libs.versions.openjfx.get()
+    modules = ['javafx.controls']
+}
+
+dependencies {
+    implementation project(':viewer')
+}
+
+application {
+    mainModule = 'xss.it.juxviewer.demo'
+    mainClass = 'xss.it.juxviewer.demo.DemoApp'
+}

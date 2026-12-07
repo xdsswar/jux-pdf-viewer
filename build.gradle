@@ -1,0 +1,135 @@
+/*
+ * jux-pdf-viewer - conventions shared by every module.
+ *
+ * The PDF engine is jux-pdf's free edition, resolved from the xssit.com Maven repository with no account. The free
+ * jar has the same module (xss.it.pdf) and the same API as the licensed one; it reads, renders, extracts and searches,
+ * and its editing methods throw. A viewer needs nothing more.
+ */
+
+allprojects {
+    group = 'xss.it'
+    version = '1.0.0'
+
+    repositories {
+        mavenCentral()
+        /*
+         * jux-pdf-free, jux-freetype, jux-harfbuzz and jux-imgcodecs. Public: no credentials.
+         */
+        maven {
+            name = 'xssit'
+            url = 'https://xssit.com/maven'
+            content {
+                /*
+                 * Only the it.xss group is looked up here, so every other dependency goes straight to Central.
+                 */
+                includeGroup 'it.xss'
+            }
+        }
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    /*
+     * Built with JDK 25 whatever JDK runs Gradle.
+     */
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 25
+        options.compilerArgs += ['-Xlint:all,-processing,-serial,-this-escape']
+        /*
+         * The module carries the project's version, which the viewer's About card shows.
+         */
+        options.javaModuleVersion = provider { project.version.toString() }
+    }
+
+    tasks.withType(Javadoc).configureEach {
+        options.encoding = 'UTF-8'
+        (options as StandardJavadocDocletOptions).addStringOption('Xdoclint:none', '-quiet')
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+
+    /*
+     * No fully qualified names in code: a type is imported, then used by its simple name. A line that names a type
+     * through its package (java.util.List x, new javafx.scene.Node()) fails the check. Comments, imports, the package
+     * line and module-info are left alone.
+     */
+    def checkNoFqn = tasks.register('checkNoFullyQualifiedNames') {
+        def sources = fileTree('src') { include '**/*.java'; exclude '**/module-info.java' }
+        inputs.files(sources)
+        doLast {
+            def pattern = ~/\b(?:java|javax|javafx|jdk|xss|com)\.[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*\.[A-Z]\w*/
+            def found = []
+            sources.each { file ->
+                boolean inComment = false
+                file.eachLine('UTF-8') { line, number ->
+                    def text = line.trim()
+                    if (inComment) {
+                        if (text.contains('*/')) {
+                            inComment = false
+                        }
+                        return
+                    }
+                    if (text.startsWith('/*')) {
+                        inComment = !text.contains('*/')
+                        return
+                    }
+                    if (text.startsWith('//') || text.startsWith('*') || text.startsWith('import ')
+                            || text.startsWith('package ')) {
+                        return
+                    }
+                    /*
+                     * Code before a trailing comment, without the text of string literals.
+                     */
+                    def code = text.replaceAll(/"(?:\\.|[^"\\])*"/, '""')
+                    int slash = code.indexOf('//')
+                    if (slash >= 0) {
+                        code = code.substring(0, slash)
+                    }
+                    if (pattern.matcher(code).find()) {
+                        found << "${projectDir.relativePath(file)}:${number}: ${text}"
+                    }
+                }
+            }
+            if (!found.isEmpty()) {
+                throw new GradleException('Fully qualified names outside imports:\n' + found.join('\n'))
+            }
+        }
+    }
+
+    /*
+     * JavaFX only: no AWT, Swing or ImageIO, and no bridge between them and JavaFX. The engine draws into plain
+     * arrays, which become JavaFX images.
+     */
+    def checkNoAwt = tasks.register('checkNoAwtOrSwing') {
+        def sources = fileTree('src') { include '**/*.java' }
+        inputs.files(sources)
+        doLast {
+            def pattern = ~/\b(?:java\.awt|javax\.swing|javax\.imageio|javafx\.embed\.swing|java\.desktop)\b/
+            def found = []
+            sources.each { file ->
+                file.eachLine('UTF-8') { line, number ->
+                    if (pattern.matcher(line).find()) {
+                        found << "${projectDir.relativePath(file)}:${number}: ${line.trim()}"
+                    }
+                }
+            }
+            if (!found.isEmpty()) {
+                throw new GradleException('AWT or Swing in a JavaFX viewer:\n' + found.join('\n'))
+            }
+        }
+    }
+
+    tasks.named('check') { dependsOn checkNoFqn, checkNoAwt }
+    tasks.withType(JavaCompile).configureEach { dependsOn checkNoFqn, checkNoAwt }
+}

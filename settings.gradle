@@ -1,0 +1,23 @@
+/*
+ * jux-pdf-viewer - Gradle settings.
+ *
+ * Two modules: the viewer control itself, and a small JavaFX program that shows it off. The PDF engine is not built
+ * here; it comes as jars from the xssit.com Maven repository (see build.gradle).
+ */
+
+/*
+ * Where the Gradle plugins of the build blocks come from.
+ */
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'jux-pdf-viewer'
+
+/*
+ * viewer: the JuxPdfViewer control, a library. demo: a window that hosts it.
+ */
+include 'viewer', 'demo'

@@ -1,0 +1,48 @@
+/*
+ * viewer - the JuxPdfViewer control.
+ *
+ * Module xss.it.juxviewer. The public API lives in xss.it.juxviewer; everything else (the page view, the panels,
+ * the bridge to jux-pdf) lives in com.xss.it.juxviewer and is not exported.
+ */
+
+plugins {
+    id 'java-library'
+    alias(libs.plugins.javafx)
+}
+
+javafx {
+    version = libs.versions.openjfx.get()
+    modules = ['javafx.controls']
+    /*
+     * A host that uses the control gets JavaFX with it.
+     */
+    configuration = 'api'
+}
+
+dependencies {
+    /*
+     * The engine, free edition: reading only, which is all a viewer does. No engine type is in the API.
+     */
+    implementation libs.juxpdf.free
+
+    testImplementation platform(libs.junit.bom)
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+/*
+ * The javadoc covers the exported package only.
+ */
+tasks.named('javadoc') {
+    title = 'jux-pdf-viewer API'
+    exclude 'com/xss/it/**'
+}
+
+/*
+ * The jar carries its terms, so a recipient who has only the artifact still has them. The commercial agreement
+ * stays out: it binds one licensee, not that licensee's customers.
+ */
+tasks.named('jar') {
+    from(rootProject.file('LICENSE.md')) { into 'META-INF' }
+    from(rootProject.file('legal/LICENSE-PERSONAL.md')) { into 'META-INF' }
+}

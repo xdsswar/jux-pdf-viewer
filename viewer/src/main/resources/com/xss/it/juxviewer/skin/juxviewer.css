@@ -1,0 +1,539 @@
+/*
+ * juxviewer.css - module: viewer - author: XDSSWAR
+ * The look of JuxPdfViewer. Colours are -jux-* tokens set on the skin's root, light by default and dark under the
+ * :dark state of the control; a host overrides any rule with its own stylesheet.
+ *
+ * Copyright (c) XTREME SOFTWARE SOLUTIONS. All rights reserved.
+ * This file is the property of XTREME SOFTWARE SOLUTIONS.
+ */
+
+.jux-viewer-root {
+    -jux-surface: #ffffff;
+    -jux-surface-2: #f3f4f7;
+    -jux-surface-hover: #eceef2;
+    -jux-surface-pressed: #e2e5ea;
+    -jux-border: #e1e4e9;
+    -jux-border-strong: #c9ced6;
+    -jux-text: #1c1f26;
+    -jux-text-muted: #545b6c;
+    -jux-text-faint: #7a8091;
+    -jux-accent: #2f6fed;
+    -jux-accent-theme: #2f6fed;
+    -jux-accent-text: #ffffff;
+    -jux-accent-soft: derive(-jux-accent, 86%);
+    -jux-accent-ink: derive(-jux-accent, -28%);
+    -jux-danger: #d92d20;
+    -jux-toolbar: #ffffff;
+    -jux-canvas: #e4e6eb;
+    -jux-page-shadow: rgba(16, 24, 40, 0.20);
+    -jux-selection: rgba(46, 120, 255, 0.30);
+    -jux-search-hit: rgba(255, 196, 0, 0.42);
+    -jux-search-current: rgba(255, 118, 0, 0.62);
+    -jux-scrim: rgba(12, 16, 24, 0.45);
+    -jux-icon-color: -jux-text;
+    -fx-background-color: -jux-canvas;
+}
+.jux-pdf-viewer:dark > .jux-viewer-root {
+    -jux-surface: #292a2d;
+    -jux-surface-2: #303134;
+    -jux-surface-hover: #3a3b3f;
+    -jux-surface-pressed: #45464a;
+    -jux-border: #3c3d41;
+    -jux-border-strong: #5a5c61;
+    -jux-text: #e8eaed;
+    -jux-text-muted: #bdc1c6;
+    -jux-text-faint: #9aa0a6;
+    -jux-accent: #8ab4f8;
+    -jux-accent-theme: #8ab4f8;
+    -jux-accent-text: #1c1f26;
+    -jux-accent-soft: rgba(138, 180, 248, 0.20);
+    -jux-accent-ink: #a8c7fa;
+    -jux-danger: #f28b82;
+    -jux-toolbar: #323639;
+    -jux-canvas: #525659;
+    -jux-page-shadow: rgba(0, 0, 0, 0.45);
+    -jux-scrim: rgba(0, 0, 0, 0.55);
+}
+
+/*
+ * Shared text styles.
+ */
+.jux-viewer-root .label { -fx-text-fill: -jux-text; }
+.jux-muted, .jux-viewer-root .jux-muted { -fx-text-fill: -jux-text-muted; }
+.jux-hint, .jux-viewer-root .jux-hint { -fx-text-fill: -jux-text-faint; -fx-font-size: 0.9em; }
+.jux-error-text, .jux-viewer-root .jux-error-text { -fx-text-fill: -jux-danger; }
+
+.jux-icon {
+    -fx-min-width: 1.3em; -fx-pref-width: 1.3em; -fx-max-width: 1.3em;
+    -fx-min-height: 1.3em; -fx-pref-height: 1.3em; -fx-max-height: 1.3em;
+}
+.jux-icon-path {
+    -fx-fill: transparent;
+    -fx-stroke: -jux-icon-color;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.jux-viewer-root .button,
+.jux-viewer-root .toggle-button,
+.jux-viewer-root .menu-button {
+    -fx-background-color: -jux-surface-2;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-text-fill: -jux-text;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+.jux-viewer-root .button:hover,
+.jux-viewer-root .toggle-button:hover,
+.jux-viewer-root .menu-button:hover { -fx-background-color: -jux-surface-hover; }
+.jux-viewer-root .button:pressed,
+.jux-viewer-root .toggle-button:pressed { -fx-background-color: -jux-surface-pressed; }
+.jux-viewer-root .button:focused,
+.jux-viewer-root .toggle-button:focused { -fx-background-insets: 0; }
+.jux-viewer-root .button:focus-visible,
+.jux-viewer-root .toggle-button:focus-visible {
+    -fx-border-color: -jux-accent;
+    -fx-border-radius: 8;
+}
+.jux-viewer-root .button:disabled,
+.jux-viewer-root .toggle-button:disabled { -fx-opacity: 0.45; }
+
+.jux-viewer-root .button.jux-primary {
+    -fx-background-color: -jux-accent;
+    -fx-text-fill: -jux-accent-text;
+    -jux-icon-color: -jux-accent-text;
+    -fx-font-weight: bold;
+    -fx-padding: 7 18;
+}
+.jux-viewer-root .button.jux-primary:hover { -fx-background-color: derive(-jux-accent, -8%); }
+.jux-viewer-root .button.jux-ghost { -fx-background-color: transparent; }
+.jux-viewer-root .button.jux-ghost:hover { -fx-background-color: -jux-surface-hover; }
+
+/*
+ * Square icon buttons of the toolbar, the search bar and the panels.
+ */
+.jux-viewer-root .jux-icon-button,
+.jux-viewer-root .toggle-button.jux-icon-button,
+.jux-viewer-root .menu-button.jux-icon-button {
+    -fx-background-color: transparent;
+    -fx-padding: 6;
+    -fx-background-radius: 8;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+}
+.jux-viewer-root .jux-icon-button:hover { -fx-background-color: -jux-surface-hover; }
+.jux-viewer-root .jux-icon-button:pressed { -fx-background-color: -jux-surface-pressed; }
+.jux-viewer-root .toggle-button.jux-icon-button:selected {
+    -fx-background-color: -jux-accent-soft;
+    -jux-icon-color: -jux-accent-ink;
+}
+.jux-viewer-root .menu-button.jux-icon-button > .arrow-button { -fx-padding: 0 0 0 4; }
+.jux-viewer-root .menu-button.jux-icon-button > .arrow-button > .arrow {
+    -fx-background-color: -jux-text-faint;
+    -fx-padding: 2.5 4;
+}
+/*
+ * The ⋮ button is its own sign of a menu.
+ */
+.jux-viewer-root .menu-button.jux-no-arrow > .arrow-button { -fx-padding: 0; }
+.jux-viewer-root .menu-button.jux-no-arrow > .arrow-button > .arrow { -fx-padding: 0; -fx-shape: " "; }
+
+.jux-viewer-root .text-field,
+.jux-viewer-root .password-field,
+.jux-viewer-root .combo-box,
+.jux-viewer-root .spinner {
+    -fx-background-color: -jux-surface;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-color: -jux-border-strong;
+    -fx-border-radius: 8;
+    -fx-text-fill: -jux-text;
+    -fx-prompt-text-fill: -jux-text-faint;
+    -fx-highlight-fill: -jux-accent;
+    -fx-highlight-text-fill: -jux-accent-text;
+}
+.jux-viewer-root .spinner > .text-field {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+.jux-viewer-root .text-field:focused,
+.jux-viewer-root .password-field:focused,
+.jux-viewer-root .combo-box:focused,
+.jux-viewer-root .spinner:focused { -fx-border-color: -jux-accent; }
+.jux-viewer-root .text-field.jux-invalid { -fx-border-color: -jux-danger; }
+.jux-viewer-root .combo-box .list-cell { -fx-text-fill: -jux-text; -fx-background-color: transparent; }
+.jux-viewer-root .combo-box > .arrow-button,
+.jux-viewer-root .spinner > .increment-arrow-button,
+.jux-viewer-root .spinner > .decrement-arrow-button { -fx-background-color: transparent; }
+.jux-viewer-root .combo-box > .arrow-button > .arrow,
+.jux-viewer-root .spinner .increment-arrow,
+.jux-viewer-root .spinner .decrement-arrow { -fx-background-color: -jux-text-muted; }
+
+.jux-viewer-root .check-box { -fx-text-fill: -jux-text; }
+.jux-viewer-root .check-box > .box {
+    -fx-background-color: -jux-surface;
+    -fx-border-color: -jux-border-strong;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+.jux-viewer-root .check-box:selected > .box {
+    -fx-background-color: -jux-accent;
+    -fx-border-color: -jux-accent;
+}
+.jux-viewer-root .check-box:selected > .box > .mark { -fx-background-color: -jux-accent-text; }
+.jux-viewer-root .hyperlink { -fx-text-fill: -jux-accent-ink; -jux-icon-color: -jux-accent-ink; -fx-border-color: transparent; }
+
+/*
+ * Menus, combo lists and tooltips open in their own windows and read the tokens through their owner.
+ */
+.jux-viewer-root .context-menu,
+.jux-viewer-root .combo-box-popup > .list-view,
+.context-menu.jux-menu {
+    -fx-background-color: -jux-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -jux-border;
+    -fx-border-radius: 10;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 18, 0.05, 0, 6);
+}
+.jux-viewer-root .context-menu { -fx-min-width: 220; }
+.jux-viewer-root .menu-item { -fx-background-radius: 6; -fx-padding: 7 14 7 10; }
+.jux-viewer-root .menu-item .label { -fx-text-fill: -jux-text; }
+.jux-viewer-root .menu-item > .left-container { -fx-padding: 0 4 0 0; }
+.jux-viewer-root .menu-item .jux-icon { -jux-icon-color: -jux-text-muted; }
+.jux-viewer-root .menu-item .accelerator-text { -fx-text-fill: -jux-text-faint; -fx-padding: 0 0 0 24; }
+.jux-viewer-root .menu-item:focused { -fx-background-color: -jux-surface-hover; }
+.jux-viewer-root .menu-item:focused .jux-icon { -jux-icon-color: -jux-text; }
+.jux-viewer-root .menu-item:disabled { -fx-opacity: 0.45; }
+.jux-viewer-root .check-menu-item:checked .check { -fx-background-color: -jux-accent-ink; }
+/*
+ * Layout choices carry their own icons: the one in use is marked by the accent, not by a dot beside the icon.
+ */
+.jux-viewer-root .radio-menu-item .radio { -fx-padding: 0; -fx-shape: " "; }
+.jux-viewer-root .radio-menu-item > .left-container { -fx-padding: 0; }
+.jux-viewer-root .radio-menu-item:checked .label { -fx-text-fill: -jux-accent-ink; -fx-font-weight: bold; }
+.jux-viewer-root .radio-menu-item:checked .jux-icon { -jux-icon-color: -jux-accent-ink; }
+.jux-viewer-root .separator-menu-item { -fx-padding: 4 6; }
+/*
+ * JavaFX draws a separator as two lines, dark over light; one hairline in the border colour fits both themes.
+ */
+.jux-viewer-root .context-menu .separator:horizontal .line {
+    -fx-background-color: transparent;
+    -fx-border-color: -jux-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-border-insets: 0;
+    -fx-padding: 0;
+}
+.jux-viewer-root .combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -jux-text;
+    -fx-background-radius: 6;
+}
+.jux-viewer-root .combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover,
+.jux-viewer-root .combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: -jux-surface-hover;
+}
+/*
+ * Tooltips open in their own windows and can't reach the colour tokens: the theme's text and surface colours are
+ * written out, light and dark.
+ */
+.tooltip.jux-tooltip {
+    -fx-background-color: #1c1f26;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 6;
+    -fx-padding: 5 9;
+    -fx-font-size: 0.9em;
+}
+.tooltip.jux-tooltip:dark {
+    -fx-background-color: #e8eaed;
+    -fx-text-fill: #292a2d;
+}
+
+.jux-scroll, .jux-viewer-root .list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.jux-scroll > .viewport { -fx-background-color: transparent; }
+.jux-scroll .scroll-bar, .jux-viewer-root .list-view .scroll-bar {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0.15em;
+}
+.jux-scroll .scroll-bar:vertical { -fx-pref-width: 0.8em; }
+.jux-scroll .scroll-bar:horizontal { -fx-pref-height: 0.8em; }
+.jux-scroll .scroll-bar > .increment-button,
+.jux-scroll .scroll-bar > .decrement-button,
+.jux-viewer-root .list-view .scroll-bar > .increment-button,
+.jux-viewer-root .list-view .scroll-bar > .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-width: 0; -fx-pref-height: 0;
+    -fx-min-width: 0; -fx-min-height: 0;
+    -fx-max-width: 0; -fx-max-height: 0;
+}
+.jux-scroll .scroll-bar > .increment-button > .increment-arrow,
+.jux-scroll .scroll-bar > .decrement-button > .decrement-arrow { -fx-padding: 0; -fx-shape: " "; }
+.jux-scroll .scroll-bar > .track,
+.jux-viewer-root .list-view .scroll-bar > .track { -fx-background-color: transparent; }
+.jux-scroll .scroll-bar > .thumb,
+.jux-viewer-root .list-view .scroll-bar > .thumb {
+    -fx-background-color: -jux-border-strong;
+    -fx-background-insets: 0;
+    -fx-background-radius: 1em;
+}
+.jux-scroll .scroll-bar:hover > .thumb { -fx-background-color: -jux-text-faint; }
+.jux-scroll > .corner { -fx-background-color: transparent; }
+
+.jux-toolbar {
+    -fx-background-color: -jux-toolbar;
+    -fx-border-color: transparent transparent -jux-border transparent;
+    -fx-border-width: 0 0 1 0;
+    /*
+     * The left padding matches the rail's, so the panel toggle sits right above the rail's buttons.
+     */
+    -fx-padding: 6 10 6 6;
+    -fx-spacing: 4;
+    -fx-alignment: center-left;
+}
+.jux-toolbar-separator {
+    -fx-background-color: -jux-border;
+    -fx-min-width: 1; -fx-pref-width: 1; -fx-max-width: 1;
+    -fx-min-height: 20; -fx-pref-height: 20; -fx-max-height: 20;
+}
+/*
+ * The page field and the zoom box sit in the bar as soft pills, outlined only while typed in.
+ */
+.jux-viewer-root .text-field.jux-page-field,
+.jux-viewer-root .combo-box.jux-zoom-box {
+    -fx-background-color: -jux-surface-2;
+    -fx-border-color: transparent;
+}
+.jux-viewer-root .text-field.jux-page-field:focused,
+.jux-viewer-root .combo-box.jux-zoom-box:focused,
+.jux-viewer-root .combo-box.jux-zoom-box:contains-focus { -fx-border-color: -jux-accent; }
+.jux-viewer-root .text-field.jux-page-field {
+    -fx-pref-column-count: 3;
+    -fx-alignment: center;
+    -fx-padding: 4 6;
+}
+.jux-page-total { -fx-text-fill: -jux-text-muted; -fx-padding: 0 6 0 2; }
+.jux-viewer-root .combo-box.jux-zoom-box { -fx-pref-width: 104; }
+.jux-viewer-root .combo-box.jux-zoom-box > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -jux-text;
+    -fx-padding: 4 0 4 10;
+}
+.jux-viewer-root .combo-box.jux-zoom-box > .arrow-button { -fx-padding: 0 9 0 4; }
+
+.jux-search-bar {
+    -fx-background-color: -jux-toolbar;
+    -fx-border-color: transparent transparent -jux-border transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 6 10;
+    -fx-spacing: 6;
+    -fx-alignment: center-left;
+}
+.jux-viewer-root .text-field.jux-search-field { -fx-pref-column-count: 22; }
+.jux-search-count { -fx-text-fill: -jux-text-muted; -fx-min-width: 80; }
+.jux-viewer-root .toggle-button.jux-search-option {
+    -fx-background-color: transparent;
+    -fx-padding: 4 8;
+    -fx-text-fill: -jux-text-muted;
+}
+.jux-viewer-root .toggle-button.jux-search-option:selected {
+    -fx-background-color: -jux-accent-soft;
+    -fx-text-fill: -jux-accent-ink;
+}
+
+.jux-rail {
+    -fx-background-color: -jux-surface;
+    -fx-border-color: transparent -jux-border transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 8 6;
+    -fx-spacing: 4;
+    -fx-alignment: top-center;
+}
+
+.jux-pdf-view, .jux-pdf-scroll, .jux-pdf-scroll > .viewport { -fx-background-color: -jux-canvas; }
+.jux-pdf-scroll:focused { -fx-background-color: -jux-canvas; -fx-background-insets: 0; }
+.jux-pdf-pages { -fx-background-color: transparent; }
+/* The sheet of paper: white in every theme, its soft edge drawn as rings of background. Never an -fx-effect: an
+   effect draws the page into one offscreen picture, too large for the graphics card once zoomed in. */
+.jux-pdf-page {
+    -fx-background-color: rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.05), -jux-page-shadow, white;
+    -fx-background-insets: -4 -3 -5 -3, -2 -2 -3 -2, -1 -1 -2 -1, 0;
+}
+.jux-pdf-selection { -fx-fill: -jux-selection; }
+.jux-pdf-search-hit { -fx-fill: -jux-search-hit; }
+.jux-pdf-search-current {
+    -fx-fill: -jux-search-current;
+    -fx-stroke: -jux-search-current;
+    -fx-stroke-width: 0.6;
+}
+.jux-pdf-loading { -fx-text-fill: -jux-text-muted; -fx-font-size: 1.05em; }
+
+.jux-pdf-side {
+    -fx-background-color: -jux-surface;
+    -fx-border-color: transparent -jux-border transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+.jux-side-head { -fx-padding: 10 12 8 12; }
+.jux-side-title { -fx-font-weight: bold; }
+.jux-side-empty { -fx-text-fill: -jux-text-muted; -fx-padding: 16; -fx-text-alignment: center; }
+.jux-viewer-root .list-view.jux-side-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -jux-text;
+    -fx-padding: 6 12;
+}
+.jux-viewer-root .list-view.jux-side-list .list-cell:filled:hover { -fx-background-color: -jux-surface-hover; }
+.jux-viewer-root .list-view.jux-side-list .list-cell:filled:selected { -fx-background-color: -jux-accent-soft; }
+.jux-attachment-name { -fx-text-overrun: center-ellipsis; }
+
+.jux-pdf-thumbs, .jux-pdf-outline {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 6 0;
+}
+.jux-pdf-thumbs-head {
+    -fx-padding: 10 12 8 12;
+    -fx-border-color: transparent transparent -jux-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.jux-pdf-thumbs-size-icon {
+    -jux-icon-color: -jux-text-faint;
+    -fx-cursor: hand;
+    -fx-min-width: 14; -fx-pref-width: 14; -fx-max-width: 14;
+    -fx-min-height: 14; -fx-pref-height: 14; -fx-max-height: 14;
+}
+.jux-pdf-thumbs-size-icon:hover { -jux-icon-color: -jux-text; }
+
+/*
+ * The thumbnail size slider: a thin rounded track, filled in the accent up to the knob (see ThumbnailPanel), and
+ * a white knob ringed in the accent that grows a little under the pointer.
+ */
+.jux-pdf-thumbs-size { -fx-padding: 0 2; }
+/*
+ * The track's radius stays small: the slider lengthens its track by that radius at either end.
+ */
+.jux-pdf-thumbs-size .track {
+    -fx-background-color: -jux-border-strong;
+    -fx-background-radius: 2;
+    -fx-background-insets: 0;
+    -fx-padding: 2;
+}
+.jux-pdf-thumbs-size .thumb {
+    -fx-background-color: -jux-accent, white;
+    -fx-background-insets: 0, 2.5;
+    -fx-background-radius: 999;
+    -fx-padding: 7;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 4, 0, 0, 1);
+    -fx-cursor: hand;
+}
+.jux-pdf-thumbs-size .thumb:hover,
+.jux-pdf-thumbs-size .thumb:pressed { -fx-scale-x: 1.15; -fx-scale-y: 1.15; }
+.jux-pdf-thumbs-size:focused .thumb { -fx-background-color: -jux-accent, white; }
+
+.jux-pdf-outline-empty { -fx-text-fill: -jux-text-muted; -fx-padding: 16; -fx-text-alignment: center; }
+
+.jux-empty { -fx-spacing: 12; -fx-alignment: center; }
+.jux-empty-icon {
+    -jux-icon-color: -jux-text-faint;
+    -fx-min-width: 56; -fx-pref-width: 56; -fx-max-width: 56;
+    -fx-min-height: 56; -fx-pref-height: 56; -fx-max-height: 56;
+}
+.jux-empty-title { -fx-font-size: 1.25em; -fx-font-weight: bold; }
+.jux-drop-target {
+    -fx-background-color: -jux-accent-soft;
+    -fx-border-color: -jux-accent;
+    -fx-border-width: 2;
+    -fx-border-style: segments(10, 6);
+    -fx-border-insets: 12;
+    -fx-background-insets: 12;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+}
+
+.jux-card-scrim { -fx-background-color: -jux-scrim; }
+.jux-card {
+    -fx-background-color: -jux-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -jux-border;
+    -fx-border-radius: 14;
+    -fx-padding: 22 24 20 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.30), 36, 0.1, 0, 12);
+}
+.jux-card-title { -fx-font-size: 1.3em; -fx-font-weight: bold; }
+.jux-card-icon {
+    -fx-background-color: -jux-accent-soft;
+    -fx-background-radius: 999;
+    -fx-padding: 10;
+    -jux-icon-color: -jux-accent-ink;
+}
+.jux-card-icon.jux-danger { -fx-background-color: derive(-jux-danger, 80%); -jux-icon-color: -jux-danger; }
+.jux-properties-key { -fx-text-fill: -jux-text-muted; }
+
+/*
+ * Settings: a label over each control, and round colour swatches ringed when chosen.
+ */
+.jux-setting-name { -fx-font-weight: bold; }
+
+/*
+ * The edge of the side panel, a hairline in the accent while it is under the pointer or dragged.
+ */
+.jux-panel-grip { -fx-background-color: transparent; }
+.jux-panel-grip:hover,
+.jux-panel-grip:pressed {
+    -fx-background-color: -jux-accent;
+    -fx-background-insets: 0 2 0 2;
+}
+.jux-swatch {
+    -fx-min-width: 26; -fx-pref-width: 26; -fx-max-width: 26;
+    -fx-min-height: 26; -fx-pref-height: 26; -fx-max-height: 26;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-border-insets: -4;
+    -fx-cursor: hand;
+}
+.jux-swatch.jux-swatch-theme { -fx-background-color: -jux-accent-theme; }
+.jux-swatch:hover { -fx-border-color: -jux-border-strong; }
+.jux-swatch:selected { -fx-border-color: -jux-text; }
+.jux-properties-value { -fx-wrap-text: true; }
+
+.jux-print-preview {
+    -fx-background-color: -jux-canvas;
+    -fx-background-radius: 10;
+}
+.jux-print-preview > .viewport { -fx-background-color: -jux-canvas; -fx-background-radius: 10; }
+.jux-print-paper {
+    -fx-background-color: rgba(0, 0, 0, 0.06), -jux-page-shadow, white;
+    -fx-background-insets: -3, -1, 0;
+}
+.jux-print-label { -fx-font-weight: bold; }
+.jux-print-column { -fx-padding: 2 10 12 2; }
+.jux-viewer-root .button.jux-print-more { -fx-padding: 6 8; -fx-content-display: right; }
+
+.jux-segmented {
+    -fx-background-color: -jux-surface-2;
+    -fx-background-radius: 9;
+    -fx-padding: 3;
+    -fx-spacing: 2;
+}
+.jux-viewer-root .toggle-button.jux-segment {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7;
+    -fx-padding: 5 10;
+    -fx-text-fill: -jux-text-muted;
+}
+.jux-viewer-root .toggle-button.jux-segment:hover { -fx-text-fill: -jux-text; }
+.jux-viewer-root .toggle-button.jux-segment:selected {
+    -fx-background-color: -jux-surface;
+    -fx-text-fill: -jux-text;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 4, 0, 0, 1);
+}
