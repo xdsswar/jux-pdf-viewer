@@ -7,6 +7,7 @@
 
 plugins {
     id 'java-library'
+    id 'maven-publish'
     alias(libs.plugins.javafx)
 }
 
@@ -31,11 +32,14 @@ dependencies {
 }
 
 /*
- * The javadoc covers the exported package only.
+ * The javadoc covers the exported package only. Its sources are that package alone, so the internal types it names
+ * are read from the compiled classes, on the class path (module-info is left out, as it names the internal packages).
  */
 tasks.named('javadoc') {
     title = 'jux-pdf-viewer API'
-    exclude 'com/xss/it/**'
+    exclude 'com/xss/it/**', 'module-info.java'
+    classpath += sourceSets.main.output
+    modularity.inferModulePath = false
 }
 
 /*
@@ -45,4 +49,69 @@ tasks.named('javadoc') {
 tasks.named('jar') {
     from(rootProject.file('LICENSE.md')) { into 'META-INF' }
     from(rootProject.file('legal/LICENSE-PERSONAL.md')) { into 'META-INF' }
+}
+
+java {
+    withJavadocJar()
+}
+
+/*
+ * Published as it.xss:jux-pdf-viewer to the xssit.com repository: the jar, its javadoc and a pom. No sources: the
+ * viewer ships as binaries. The address and the upload ticket come from outside the build (-PxssitUrl and the
+ * XSSIT_TICKET variable), so nothing secret is kept here.
+ */
+publishing {
+    publications {
+        viewer(MavenPublication) {
+            artifactId = 'jux-pdf-viewer'
+            from components.java
+            pom {
+                name = 'JuxPdfViewer'
+                description = 'A PDF viewer control for JavaFX, built on jux-pdf.'
+                url = 'https://github.com/xdsswar/jux-pdf-viewer'
+                licenses {
+                    license {
+                        name = 'JuxPdfViewer Personal Licence'
+                        url = 'https://github.com/xdsswar/jux-pdf-viewer/blob/main/LICENSE.md'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'xdsswar'
+                        name = 'XDSSWAR'
+                        organization = 'XTREME SOFTWARE SOLUTIONS'
+                    }
+                }
+                scm {
+                    url = 'https://github.com/xdsswar/jux-pdf-viewer'
+                }
+                withXml {
+                    /*
+                     * The JavaFX plugin picks the jars of the machine that builds (classifier win, linux, mac).
+                     * Without a classifier, JavaFX's own pom picks the jars of the machine that uses the control.
+                     */
+                    asNode().dependencies.dependency.findAll { it.groupId.text() == 'org.openjfx' }.each { dep ->
+                        dep.classifier.each { dep.remove(it) }
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'xssit'
+            url = providers.gradleProperty('xssitUrl').orElse('https://xssit.com/deploy/maven')
+            credentials {
+                username = 'mcp'
+                password = providers.environmentVariable('XSSIT_TICKET').getOrElse('')
+            }
+        }
+    }
+}
+
+/*
+ * The pom alone describes the dependencies: Gradle's module file would carry the builder's JavaFX classifier.
+ */
+tasks.withType(GenerateModuleMetadata).configureEach {
+    enabled = false
 }
