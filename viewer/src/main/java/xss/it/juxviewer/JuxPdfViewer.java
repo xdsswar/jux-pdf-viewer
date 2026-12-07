@@ -568,10 +568,14 @@ public final class JuxPdfViewer extends Control {
     }
 
     /**
-     * Clears the search hits.
+     * Clears the search hits and closes the search bar.
      */
     public void clearSearch() {
-        view.clearSearch();
+        if (getSkin() instanceof JuxPdfViewerSkin skin) {
+            skin.closeSearch();
+        } else {
+            view.clearSearch();
+        }
     }
 
     /**

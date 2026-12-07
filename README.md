@@ -2,6 +2,8 @@
 
 **A complete PDF viewer for JavaFX, in one node.**
 
+![JuxPdfViewer with the thumbnails panel open](docs/screenshots/viewer-light.png)
+
 Drop `JuxPdfViewer` into a window and you have a full reader: pages, zoom, search, thumbnails, bookmarks, printing.
 No Swing bridge, no AWT, no web view, no native viewer to install. It runs on [jux-pdf](https://xssit.com/apps/jux-pdf),
 a PDF engine written in Java, and the whole program is pure JavaFX.
@@ -77,6 +79,16 @@ module my.app {
 ```
 
 `javafx.controls` comes with it.
+
+## Screenshots
+
+| Dark theme, bookmarks and search | Two-page spreads |
+|---|---|
+| ![Dark theme with the bookmarks panel and search hits highlighted](docs/screenshots/viewer-dark-search.png) | ![Two pages side by side](docs/screenshots/viewer-spread.png) |
+
+| Print dialog with a live preview |
+|---|
+| ![The print dialog with a preview of the first sheet](docs/screenshots/print-dialog.png) |
 
 ## What it does
 

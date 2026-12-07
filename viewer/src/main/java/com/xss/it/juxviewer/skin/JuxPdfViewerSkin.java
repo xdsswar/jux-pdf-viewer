@@ -627,10 +627,21 @@ public final class JuxPdfViewerSkin extends SkinBase<JuxPdfViewer> {
     }
 
     private void hideSearch() {
+        closeSearch();
+    }
+
+    /**
+     * Ends the search: the hits go, and the search bar closes with them, so it never shows a query with no results
+     * left. The pages take the keys back when the bar had them.
+     */
+    public void closeSearch() {
+        boolean open = searchBar.isVisible();
         searchDelay.stop();
         searchBar.setVisible(false);
-        viewer.clearSearch();
-        view.keyTarget().requestFocus();
+        view.clearSearch();
+        if (open) {
+            view.keyTarget().requestFocus();
+        }
     }
 
     private Node rail() {
