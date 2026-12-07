@@ -18,6 +18,66 @@ live inside the control.
 
 ---
 
+## Install
+
+The viewer and its engine come from the public xssit.com Maven repository. No account or token is needed.
+
+**Gradle**
+
+```groovy
+plugins {
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://xssit.com/maven' }
+}
+
+javafx {
+    version = '27'
+    modules = ['javafx.controls']
+}
+
+dependencies {
+    implementation 'it.xss:jux-pdf-viewer:1.0.3'
+}
+```
+
+The JavaFX plugin adds the JavaFX jars for the machine that builds, on Windows, macOS or Linux.
+
+**Maven**
+
+```xml
+<repositories>
+    <repository>
+        <id>xssit</id>
+        <url>https://xssit.com/maven</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>it.xss</groupId>
+        <artifactId>jux-pdf-viewer</artifactId>
+        <version>1.0.3</version>
+    </dependency>
+</dependencies>
+```
+
+Maven picks the JavaFX jars for the operating system on its own. jux-pdf-free comes with the viewer in both cases.
+
+Then, in your module:
+
+```java
+module my.app {
+    requires xss.it.juxviewer;
+}
+```
+
+`javafx.controls` comes with it.
+
 ## What it does
 
 | | |
@@ -90,7 +150,7 @@ Read the state as properties too: `currentPage`, `pageCount`, `zoom`, `zoomMode`
 
 The dark theme sets the `:dark` pseudo-class on the control, so your rules can follow it.
 
-## Build and run
+## Build from source
 
 Requirements: **JDK 25**. Gradle comes with the project.
 
@@ -102,16 +162,6 @@ gradlew :demo:run --args="C:/path/file.pdf"  open a file at start
 
 The engine, `it.xss:jux-pdf-free`, comes from the public repository at `https://xssit.com/maven`. No account or token
 is needed.
-
-In your own module:
-
-```java
-module my.app {
-    requires xss.it.juxviewer;
-}
-```
-
-`javafx.controls` comes with it.
 
 ## Licence
 
